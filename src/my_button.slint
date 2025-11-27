@@ -1,0 +1,21 @@
+export component MyButton {
+    width: 200px;
+    height: 60px;
+
+    in property <string> label;
+    callback clicked();
+
+    Rectangle {
+        background: #93c0c9;
+        Text {
+            text: label;
+            font-size: 24px;
+        }
+
+        TouchArea {
+            clicked => {
+                root.clicked();
+            }
+        }
+    }
+}
